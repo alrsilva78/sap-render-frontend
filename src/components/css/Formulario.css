@@ -1,0 +1,398 @@
+/* Formulario.css - Estilos personalizados */
+
+/* Animações */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Classes personalizadas */
+.formulario-paper {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.formulario-error-field {
+  animation: pulse 0.3s ease-in-out;
+}
+
+.formulario-fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+/* Estilos para o Stepper */
+.formulario-stepper .MuiStepLabel-root .Mui-completed {
+  color: #00A859;
+}
+
+.formulario-stepper .MuiStepLabel-root .Mui-active {
+  color: #0066CC;
+}
+
+/* Estilos para inputs em dispositivos móveis */
+@media (max-width: 600px) {
+  .formulario-stepper .MuiStepLabel-label {
+    font-size: 0.75rem !important;
+  }
+  
+  .formulario-button {
+    padding: 8px 16px !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Estilos para o Stepper em mobile */
+@media (max-width: 480px) {
+  .formulario-stepper {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  
+  .formulario-stepper .MuiStepConnector-alternativeLabel {
+    top: 12px;
+  }
+  
+  .formulario-stepper .MuiStepLabel-iconContainer {
+    padding-right: 0;
+  }
+}
+
+/* Efeito hover nos cards */
+.formulario-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Estilização do scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Melhorias de acessibilidade */
+.formulario-button-focus:focus-visible {
+  outline: 2px solid #0066CC;
+  outline-offset: 2px;
+}
+
+/* Transições suaves */
+.formulario-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estilo para mensagens de sucesso */
+.formulario-alert-success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  border-left: 4px solid #00A859;
+}
+
+/* Estilo para mensagens de erro */
+.formulario-alert-error {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  border-left: 4px solid #dc3545;
+}
+
+/* Loading overlay personalizado */
+.formulario-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+/* Estilo para campos em foco */
+.formulario-input-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 2px;
+}
+
+/* Gradiente para títulos */
+.formulario-gradient-text {
+  background: linear-gradient(135deg, #0066CC 0%, #00A859 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Botão com gradiente */
+.formulario-gradient-button {
+  background: linear-gradient(135deg, #0066CC 0%, #00A859 100%);
+}
+
+.formulario-gradient-button:hover {
+  background: linear-gradient(135deg, #004C99 0%, #008040 100%);
+}
+
+/* Container responsivo */
+.formulario-container {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+}
+
+/* Estilo para o diálogo de confirmação */
+.formulario-dialog-paper {
+  border-radius: 12px;
+}
+
+/* Estilo para o card de resumo */
+.formulario-summary-card {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Estilo para selects customizados */
+.formulario-select {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.formulario-select:hover {
+  transform: translateY(-2px);
+}
+
+/* Estilo para botões de navegação */
+.formulario-nav-button {
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* Responsividade para telas muito pequenas */
+@media (max-width: 360px) {
+  .formulario-nav-button {
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: 0.75rem;
+  }
+  
+  .formulario-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Estilo para o backdrop de loading */
+.formulario-backdrop {
+  color: #fff;
+  z-index: 1300;
+}
+
+.formulario-backdrop-content {
+  text-align: center;
+}
+
+/* Estilo para ícones */
+.formulario-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Estilo para o rodapé */
+.formulario-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+/* Negrito para o número do protocolo */
+.protocolo-negrito {
+  font-weight: 700;
+  /* Opcional: cor e tamanho diferenciados */
+  /* color: #004C99; */
+  /* font-size: 1.05em; */
+}
+
+/* ----------------------------- */
+/* Logo responsivo no formulário */
+
+/* Container do cabeçalho do formulário */
+.formulario-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 2rem;
+  min-height: 80px; /* espaço mínimo para o logo */
+}
+
+/* Estilo da imagem do logo */
+.formulario-logo {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+  width: auto;
+  max-height: 90px; /* tamanho máximo em desktop */
+  max-width: 120px;
+  object-fit: contain;
+}
+
+/* Título principal */
+.formulario-titulo {
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+/* Subtítulo */
+.formulario-subtitulo {
+  font-size: 1rem;
+}
+
+/* Ajustes para tablets (largura entre 600px e 900px) */
+@media (max-width: 900px) {
+  .formulario-logo {
+    max-height: 70px;
+    max-width: 100px;
+  }
+  .formulario-titulo {
+    font-size: 1.5rem;
+  }
+  .formulario-subtitulo {
+    font-size: 0.9rem;
+  }
+}
+
+/* Ajustes para celulares (largura até 600px) */
+@media (max-width: 600px) {
+  .formulario-header {
+    margin-bottom: 1rem;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Logo fica acima do título em telas muito pequenas */
+  .formulario-logo {
+    position: static;
+    transform: none;
+    margin-bottom: 0.5rem;
+    max-height: 50px;
+    max-width: 80px;
+  }
+
+  .formulario-titulo {
+    font-size: 1.3rem;
+    margin-top: 0;
+  }
+
+  .formulario-subtitulo {
+    font-size: 0.8rem;
+  }
+}
+
+/* Para celulares muito pequenos (largura até 400px) */
+@media (max-width: 400px) {
+  .formulario-logo {
+    max-height: 40px;
+    max-width: 70px;
+  }
+  .formulario-titulo {
+    font-size: 1.1rem;
+  }
+  .formulario-subtitulo {
+    font-size: 0.7rem;
+  }
+}
+
+/* Garantir que todos os campos ocupem 100% da largura */
+.formulario-paper .MuiGrid-item {
+  width: 100%;
+}
+
+/* Espaçamento consistente entre campos */
+.formulario-paper .MuiGrid-container {
+  margin-top: 0;
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 600px) {
+  .formulario-paper .MuiGrid-spacing-xs-3 {
+    width: calc(100% + 16px);
+    margin: -8px;
+  }
+  
+  .formulario-paper .MuiGrid-item {
+    padding: 8px;
+  }
+}
+
+/* ======================================== */
+
+/* Adicione ao Formulario.css */
+
+/* Estilo para o texto do comentário no card */
+.comentario-texto {
+  display: block;
+  margin-top: 4px;
+  padding: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+/* Estilo para o comentário no diálogo */
+.comentario-dialog {
+  margin-top: 8px;
+  padding: 8px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}

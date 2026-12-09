@@ -1,0 +1,95 @@
+.logo-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: black; /* opcional */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.logo-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* importante para preencher a tela */
+}
+
+/* //--------------------------------- */
+/* Logo.css - Fundo azul clarinho, sem barras pretas */
+
+.logo-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #A3D0F0; /* azul clarinho suave (padrão para SMCTI) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Vídeo cobre toda a área sem distorção */
+.logo-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(0.3px);    /* suavização sutil */
+  transform: scale(1.01); /* evita bordas duras */
+}
+
+/* Ajustes para manter fundo azul claro nas laterais/cortes */
+@media (min-aspect-ratio: 16/9) {
+  .logo-video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-aspect-ratio: 16/9) {
+  .logo-video {
+    width: auto;
+    height: 100%;
+  }
+}
+
+/* Mobile retrato: vídeo inteiro visível, fundo azul claro nas bordas */
+@media (max-width: 768px) {
+  .logo-container {
+    background-color: #A3D0F0;
+  }
+  .logo-video {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: blur(0.2px);
+  }
+}
+
+/* Mobile paisagem */
+@media (max-width: 896px) and (orientation: landscape) {
+  .logo-video {
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Efeito de fade out (opcional) */
+.logo-container.fade-out {
+  animation: fadeOut 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
